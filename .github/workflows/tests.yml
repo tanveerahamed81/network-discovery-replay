@@ -22,3 +22,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Run the offline test suite
         run: python -m unittest discover -s tests -v
+      - name: Verify browser replay against Python
+        run: |
+          python tests/generate_browser_parity.py . /tmp/browser-parity.json
+          node tests/browser_parity.mjs /tmp/browser-parity.json
+          node tests/browser_independent.mjs
