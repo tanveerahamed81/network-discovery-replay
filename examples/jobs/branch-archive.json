@@ -1,0 +1,19 @@
+{
+  "id": "branch-archive",
+  "target": "192.0.2.3",
+  "origin": "previouslyDiscovered",
+  "job_status": "error",
+  "logged_in": false,
+  "reply_lines": [],
+  "provenance": {
+    "scope": "Synthetic example. Hosts, observations and line numbers are invented.",
+    "session": {
+      "transport_lines": [
+        {
+          "line": 1,
+          "text": "Connection timed out."
+        }
+      ]
+    }
+  }
+}

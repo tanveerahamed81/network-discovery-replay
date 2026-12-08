@@ -1,0 +1,34 @@
+{
+  "id": "branch-firewall",
+  "target": "192.0.2.2",
+  "origin": "xdp",
+  "job_status": "ok",
+  "logged_in": true,
+  "prompt": "branch-firewall>",
+  "command": "show version",
+  "reply_lines": [
+    {
+      "line": 13,
+      "text": "Device Manager Version 7.15(1)"
+    },
+    {
+      "line": 14,
+      "text": "Cisco Adaptive Security Appliance Software Version 9.12(4)7"
+    },
+    {
+      "line": 16,
+      "text": "Hardware: ASAv, 4096 MB RAM"
+    },
+    {
+      "line": 18,
+      "text": "Model Id: ASAv30"
+    }
+  ],
+  "provenance": {
+    "scope": "Synthetic example. Hosts, observations and line numbers are invented.",
+    "session": {
+      "command_line": 12,
+      "command_line_text": "branch-firewall> show version"
+    }
+  }
+}

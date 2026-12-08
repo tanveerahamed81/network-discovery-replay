@@ -1,0 +1,37 @@
+{
+  "id": "branch-edge",
+  "target": "192.0.2.1",
+  "origin": "seed",
+  "job_status": "ok",
+  "logged_in": true,
+  "prompt": "branch-edge#",
+  "command": "show version",
+  "reply_lines": [
+    {
+      "line": 5,
+      "text": "Cisco IOS Software, Branch Router Software (LAB_ROUTER-EXAMPLE-M), Version 15.4(3)M, TRAINING BUILD"
+    }
+  ],
+  "provenance": {
+    "scope": "Synthetic example. Hosts, observations and line numbers are invented.",
+    "seed_configuration": {
+      "configured_target": "192.0.2.1"
+    },
+    "session": {
+      "command_line": 4,
+      "command_line_text": "branch-edge# show version"
+    },
+    "neighbor_observations": [
+      {
+        "line": 22,
+        "text": "IP address: 192.0.2.2",
+        "protocol": "cdp"
+      },
+      {
+        "line": 37,
+        "text": "Management Address: 192.0.2.4",
+        "protocol": "lldp"
+      }
+    ]
+  }
+}
