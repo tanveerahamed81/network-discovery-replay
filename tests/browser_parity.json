@@ -1,0 +1,4030 @@
+[
+  {
+    "kind": "job",
+    "name": "asa.json",
+    "args": [
+      {
+        "id": "synthetic-firewall",
+        "target": "198.51.100.20",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true,
+        "command": "show version",
+        "prompt": "firewall>",
+        "provenance": {
+          "session": {
+            "command_line": 4,
+            "command_line_text": "firewall>show version"
+          }
+        },
+        "reply_lines": [
+          {
+            "line": 4,
+            "text": "firewall>show version"
+          },
+          {
+            "line": 5,
+            "text": "Cisco Adaptive Security Appliance Software Version 9.16(4)"
+          },
+          {
+            "line": 6,
+            "text": "Hardware: ASAv, 4096 MB RAM, 2 CPUs"
+          },
+          {
+            "line": 7,
+            "text": "Model Id: ASAv20"
+          },
+          {
+            "line": 8,
+            "text": "firewall>"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "asa",
+        "platform": "asav",
+        "release": "9.16(4)",
+        "model": "ASAv20"
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 5,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "asa",
+          "line": 5,
+          "origin": "software banner",
+          "input": "Adaptive Security Appliance"
+        },
+        "release": {
+          "value": "9.16(4)",
+          "line": 5,
+          "origin": "software banner",
+          "input": "9.16(4)"
+        },
+        "platform": {
+          "value": "asav",
+          "line": 6,
+          "origin": "Hardware",
+          "input": "ASAv"
+        },
+        "model": {
+          "value": "ASAv20",
+          "line": 7,
+          "origin": "Model Id",
+          "input": "ASAv20"
+        }
+      },
+      "reason": "Recognized software banner.",
+      "job": {
+        "id": "synthetic-firewall",
+        "target": "198.51.100.20",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": "firewall>",
+        "value": "show version",
+        "line": 4
+      }
+    }
+  },
+  {
+    "kind": "text",
+    "name": "asa.json reply",
+    "args": [
+      "firewall>show version\nCisco Adaptive Security Appliance Software Version 9.16(4)\nHardware: ASAv, 4096 MB RAM, 2 CPUs\nModel Id: ASAv20\nfirewall>"
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "asa",
+        "platform": "asav",
+        "release": "9.16(4)",
+        "model": "ASAv20"
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 2,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "asa",
+          "line": 2,
+          "origin": "software banner",
+          "input": "Adaptive Security Appliance"
+        },
+        "release": {
+          "value": "9.16(4)",
+          "line": 2,
+          "origin": "software banner",
+          "input": "9.16(4)"
+        },
+        "platform": {
+          "value": "asav",
+          "line": 3,
+          "origin": "Hardware",
+          "input": "ASAv"
+        },
+        "model": {
+          "value": "ASAv20",
+          "line": 4,
+          "origin": "Model Id",
+          "input": "ASAv20"
+        }
+      },
+      "reason": "Recognized software banner."
+    }
+  },
+  {
+    "kind": "job",
+    "name": "login-failed.json",
+    "args": [
+      {
+        "id": "synthetic-no-login",
+        "target": "203.0.113.30",
+        "origin": "seed",
+        "job_status": "failed",
+        "logged_in": false,
+        "reply_lines": []
+      }
+    ],
+    "expected": {
+      "status": "not_logged_in",
+      "identity": null,
+      "fields": {},
+      "reason": "The job recorded no successful login.",
+      "job": {
+        "id": "synthetic-no-login",
+        "target": "203.0.113.30",
+        "origin": "seed",
+        "job_status": "failed",
+        "logged_in": false
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "ios.json",
+    "args": [
+      {
+        "id": "synthetic-router",
+        "target": "192.0.2.10",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true,
+        "command": "show version",
+        "prompt": "edge#",
+        "provenance": {
+          "session": {
+            "command_line": 10,
+            "command_line_text": "edge#show version"
+          }
+        },
+        "reply_lines": [
+          {
+            "line": 10,
+            "text": "edge#show version"
+          },
+          {
+            "line": 11,
+            "text": "Cisco IOS Software, Lab Router Software (LABR-TESTIMAGE-M), Version 15.7(3)M8"
+          },
+          {
+            "line": 12,
+            "text": "edge#"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "ios",
+        "platform": "labr",
+        "release": "15.7(3)M8",
+        "model": ""
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 11,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "ios",
+          "line": 11,
+          "origin": "software banner",
+          "input": "IOS"
+        },
+        "platform": {
+          "value": "labr",
+          "line": 11,
+          "origin": "software banner",
+          "input": "LABR"
+        },
+        "release": {
+          "value": "15.7(3)M8",
+          "line": 11,
+          "origin": "software banner",
+          "input": "15.7(3)M8"
+        },
+        "model": {
+          "value": "",
+          "line": null,
+          "origin": "unobserved",
+          "input": null
+        }
+      },
+      "reason": "Recognized software banner.",
+      "job": {
+        "id": "synthetic-router",
+        "target": "192.0.2.10",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": "edge#",
+        "value": "show version",
+        "line": 10
+      }
+    }
+  },
+  {
+    "kind": "text",
+    "name": "ios.json reply",
+    "args": [
+      "edge#show version\nCisco IOS Software, Lab Router Software (LABR-TESTIMAGE-M), Version 15.7(3)M8\nedge#"
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "ios",
+        "platform": "labr",
+        "release": "15.7(3)M8",
+        "model": ""
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 2,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "ios",
+          "line": 2,
+          "origin": "software banner",
+          "input": "IOS"
+        },
+        "platform": {
+          "value": "labr",
+          "line": 2,
+          "origin": "software banner",
+          "input": "LABR"
+        },
+        "release": {
+          "value": "15.7(3)M8",
+          "line": 2,
+          "origin": "software banner",
+          "input": "15.7(3)M8"
+        },
+        "model": {
+          "value": "",
+          "line": null,
+          "origin": "unobserved",
+          "input": null
+        }
+      },
+      "reason": "Recognized software banner."
+    }
+  },
+  {
+    "kind": "job",
+    "name": "branch-archive.json",
+    "args": [
+      {
+        "id": "branch-archive",
+        "target": "192.0.2.3",
+        "origin": "previouslyDiscovered",
+        "job_status": "error",
+        "logged_in": false,
+        "reply_lines": [],
+        "provenance": {
+          "scope": "Synthetic example. Hosts, observations and line numbers are invented.",
+          "session": {
+            "transport_lines": [
+              {
+                "line": 1,
+                "text": "Connection timed out."
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "expected": {
+      "status": "not_logged_in",
+      "identity": null,
+      "fields": {},
+      "reason": "The job recorded no successful login.",
+      "job": {
+        "id": "branch-archive",
+        "target": "192.0.2.3",
+        "origin": "previouslyDiscovered",
+        "job_status": "error",
+        "logged_in": false
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "branch-firewall.json",
+    "args": [
+      {
+        "id": "branch-firewall",
+        "target": "192.0.2.2",
+        "origin": "xdp",
+        "job_status": "ok",
+        "logged_in": true,
+        "prompt": "branch-firewall>",
+        "command": "show version",
+        "reply_lines": [
+          {
+            "line": 13,
+            "text": "Device Manager Version 7.15(1)"
+          },
+          {
+            "line": 14,
+            "text": "Cisco Adaptive Security Appliance Software Version 9.12(4)7"
+          },
+          {
+            "line": 16,
+            "text": "Hardware: ASAv, 4096 MB RAM"
+          },
+          {
+            "line": 18,
+            "text": "Model Id: ASAv30"
+          }
+        ],
+        "provenance": {
+          "scope": "Synthetic example. Hosts, observations and line numbers are invented.",
+          "session": {
+            "command_line": 12,
+            "command_line_text": "branch-firewall> show version"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "asa",
+        "platform": "asav",
+        "release": "9.12(4)7",
+        "model": "ASAv30"
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 14,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "asa",
+          "line": 14,
+          "origin": "software banner",
+          "input": "Adaptive Security Appliance"
+        },
+        "release": {
+          "value": "9.12(4)7",
+          "line": 14,
+          "origin": "software banner",
+          "input": "9.12(4)7"
+        },
+        "platform": {
+          "value": "asav",
+          "line": 16,
+          "origin": "Hardware",
+          "input": "ASAv"
+        },
+        "model": {
+          "value": "ASAv30",
+          "line": 18,
+          "origin": "Model Id",
+          "input": "ASAv30"
+        }
+      },
+      "reason": "Recognized software banner.",
+      "job": {
+        "id": "branch-firewall",
+        "target": "192.0.2.2",
+        "origin": "xdp",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": "branch-firewall>",
+        "value": "show version",
+        "line": 12
+      }
+    }
+  },
+  {
+    "kind": "text",
+    "name": "branch-firewall.json reply",
+    "args": [
+      "Device Manager Version 7.15(1)\nCisco Adaptive Security Appliance Software Version 9.12(4)7\nHardware: ASAv, 4096 MB RAM\nModel Id: ASAv30"
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "asa",
+        "platform": "asav",
+        "release": "9.12(4)7",
+        "model": "ASAv30"
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 2,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "asa",
+          "line": 2,
+          "origin": "software banner",
+          "input": "Adaptive Security Appliance"
+        },
+        "release": {
+          "value": "9.12(4)7",
+          "line": 2,
+          "origin": "software banner",
+          "input": "9.12(4)7"
+        },
+        "platform": {
+          "value": "asav",
+          "line": 3,
+          "origin": "Hardware",
+          "input": "ASAv"
+        },
+        "model": {
+          "value": "ASAv30",
+          "line": 4,
+          "origin": "Model Id",
+          "input": "ASAv30"
+        }
+      },
+      "reason": "Recognized software banner."
+    }
+  },
+  {
+    "kind": "job",
+    "name": "branch-edge.json",
+    "args": [
+      {
+        "id": "branch-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true,
+        "prompt": "branch-edge#",
+        "command": "show version",
+        "reply_lines": [
+          {
+            "line": 5,
+            "text": "Cisco IOS Software, Branch Router Software (LAB_ROUTER-EXAMPLE-M), Version 15.4(3)M, TRAINING BUILD"
+          }
+        ],
+        "provenance": {
+          "scope": "Synthetic example. Hosts, observations and line numbers are invented.",
+          "seed_configuration": {
+            "configured_target": "192.0.2.1"
+          },
+          "session": {
+            "command_line": 4,
+            "command_line_text": "branch-edge# show version"
+          },
+          "neighbor_observations": [
+            {
+              "line": 22,
+              "text": "IP address: 192.0.2.2",
+              "protocol": "cdp"
+            },
+            {
+              "line": 37,
+              "text": "Management Address: 192.0.2.4",
+              "protocol": "lldp"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "ios",
+        "platform": "lab_router",
+        "release": "15.4(3)M",
+        "model": ""
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 5,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "ios",
+          "line": 5,
+          "origin": "software banner",
+          "input": "IOS"
+        },
+        "platform": {
+          "value": "lab_router",
+          "line": 5,
+          "origin": "software banner",
+          "input": "LAB_ROUTER"
+        },
+        "release": {
+          "value": "15.4(3)M",
+          "line": 5,
+          "origin": "software banner",
+          "input": "15.4(3)M"
+        },
+        "model": {
+          "value": "",
+          "line": null,
+          "origin": "unobserved",
+          "input": null
+        }
+      },
+      "reason": "Recognized software banner.",
+      "job": {
+        "id": "branch-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": "branch-edge#",
+        "value": "show version",
+        "line": 4
+      }
+    }
+  },
+  {
+    "kind": "text",
+    "name": "branch-edge.json reply",
+    "args": [
+      "Cisco IOS Software, Branch Router Software (LAB_ROUTER-EXAMPLE-M), Version 15.4(3)M, TRAINING BUILD"
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "ios",
+        "platform": "lab_router",
+        "release": "15.4(3)M",
+        "model": ""
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 1,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "ios",
+          "line": 1,
+          "origin": "software banner",
+          "input": "IOS"
+        },
+        "platform": {
+          "value": "lab_router",
+          "line": 1,
+          "origin": "software banner",
+          "input": "LAB_ROUTER"
+        },
+        "release": {
+          "value": "15.4(3)M",
+          "line": 1,
+          "origin": "software banner",
+          "input": "15.4(3)M"
+        },
+        "model": {
+          "value": "",
+          "line": null,
+          "origin": "unobserved",
+          "input": null
+        }
+      },
+      "reason": "Recognized software banner."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "empty reply",
+    "args": [
+      ""
+    ],
+    "expected": {
+      "status": "missing_reply",
+      "identity": null,
+      "fields": {},
+      "reason": "No reply text was supplied."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "unrecognized",
+    "args": [
+      "unrecognized"
+    ],
+    "expected": {
+      "status": "unrecognized",
+      "identity": null,
+      "fields": {},
+      "reason": "No supported software banner supplied a release."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Cisco IOS Software, Linux Software (I86BI_LINUX-AD",
+    "args": [
+      "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "ios",
+        "platform": "i86bi_linux",
+        "release": "15.4(3)M",
+        "model": ""
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 1,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "ios",
+          "line": 1,
+          "origin": "software banner",
+          "input": "IOS"
+        },
+        "platform": {
+          "value": "i86bi_linux",
+          "line": 1,
+          "origin": "software banner",
+          "input": "I86BI_LINUX"
+        },
+        "release": {
+          "value": "15.4(3)M",
+          "line": 1,
+          "origin": "software banner",
+          "input": "15.4(3)M"
+        },
+        "model": {
+          "value": "",
+          "line": null,
+          "origin": "unobserved",
+          "input": null
+        }
+      },
+      "reason": "Recognized software banner."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Cisco Adaptive Security Appliance Software Version",
+    "args": [
+      "Cisco Adaptive Security Appliance Software Version 9.12(4)7\nHardware: ASAv, 2048 MB\nModel Id: ASAv30"
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "asa",
+        "platform": "asav",
+        "release": "9.12(4)7",
+        "model": "ASAv30"
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 1,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "asa",
+          "line": 1,
+          "origin": "software banner",
+          "input": "Adaptive Security Appliance"
+        },
+        "release": {
+          "value": "9.12(4)7",
+          "line": 1,
+          "origin": "software banner",
+          "input": "9.12(4)7"
+        },
+        "platform": {
+          "value": "asav",
+          "line": 2,
+          "origin": "Hardware",
+          "input": "ASAv"
+        },
+        "model": {
+          "value": "ASAv30",
+          "line": 3,
+          "origin": "Model Id",
+          "input": "ASAv30"
+        }
+      },
+      "reason": "Recognized software banner."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Cisco IOS Software, Linux Software (I86BI_LINUX-AD",
+    "args": [
+      "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M\nCisco Adaptive Security Appliance Software Version 9.12(4)7\nHardware: ASAv, 2048 MB\nModel Id: ASAv30"
+    ],
+    "expected": {
+      "status": "conflicting_evidence",
+      "identity": null,
+      "fields": {},
+      "reason": "Line 2 conflicts with the earlier os."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Cisco Adaptive Security Appliance Software Version",
+    "args": [
+      "Cisco Adaptive Security Appliance Software Version 9.12(4)7\nHardware: ASAv, 2048 MB\nModel Id: ASAv30\nCisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+    ],
+    "expected": {
+      "status": "conflicting_evidence",
+      "identity": null,
+      "fields": {},
+      "reason": "Line 4 conflicts with the earlier os."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Cisco IOS Software, Linux Software (I86BI_LINUX-AD",
+    "args": [
+      "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M\nHardware: ASAv"
+    ],
+    "expected": {
+      "status": "conflicting_evidence",
+      "identity": null,
+      "fields": {},
+      "reason": "The ASAv hardware disagrees with the IOS banner."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Cisco Adaptive Security Appliance Software Version",
+    "args": [
+      "Cisco Adaptive Security Appliance Software Version 9.12(4)7\nHardware: ASA5506, 2048 MB\nModel Id: ASAv30"
+    ],
+    "expected": {
+      "status": "unsupported_family",
+      "identity": null,
+      "fields": {},
+      "reason": "The recorded ASA hardware is outside the ASAv scope."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Cisco Adaptive Security Appliance Software Version",
+    "args": [
+      "Cisco Adaptive Security Appliance Software Version 9.12(4)7\nHardware: ASAv, 2048 MB\nModel Id: ASAv30\nHardware: ASAv50"
+    ],
+    "expected": {
+      "status": "conflicting_evidence",
+      "identity": null,
+      "fields": {},
+      "reason": "The reply contains different hardware or model values."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Cisco Adaptive Security Appliance Software Version",
+    "args": [
+      "Cisco Adaptive Security Appliance Software Version 9.12(4)7\nHardware: ASAv, 2048 MB\nModel Id: ASA5506"
+    ],
+    "expected": {
+      "status": "conflicting_evidence",
+      "identity": null,
+      "fields": {},
+      "reason": "The Model Id conflicts with the ASAv hardware."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Model Id: ASAv30\nHardware: ASAv, 2048 MB\nCisco Ada",
+    "args": [
+      "Model Id: ASAv30\nHardware: ASAv, 2048 MB\nCisco Adaptive Security Appliance Software Version 9.12(4)7"
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "asa",
+        "platform": "asav",
+        "release": "9.12(4)7",
+        "model": "ASAv30"
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 3,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "asa",
+          "line": 3,
+          "origin": "software banner",
+          "input": "Adaptive Security Appliance"
+        },
+        "release": {
+          "value": "9.12(4)7",
+          "line": 3,
+          "origin": "software banner",
+          "input": "9.12(4)7"
+        },
+        "platform": {
+          "value": "asav",
+          "line": 2,
+          "origin": "Hardware",
+          "input": "ASAv"
+        },
+        "model": {
+          "value": "ASAv30",
+          "line": 1,
+          "origin": "Model Id",
+          "input": "ASAv30"
+        }
+      },
+      "reason": "Recognized software banner."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Cisco Adaptive Security Appliance Software Version",
+    "args": [
+      "Cisco Adaptive Security Appliance Software Version 9.12(4)7\nHardware: ASAv, 2048 MB\nModel Id: ASAv30\nModel Id: ASAv20"
+    ],
+    "expected": {
+      "status": "conflicting_evidence",
+      "identity": null,
+      "fields": {},
+      "reason": "The reply contains different hardware or model values."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Cisco Adaptive Security Appliance Software Version",
+    "args": [
+      "Cisco Adaptive Security Appliance Software Version 9.12(4)7"
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "asa",
+        "platform": "",
+        "release": "9.12(4)7",
+        "model": ""
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 1,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "asa",
+          "line": 1,
+          "origin": "software banner",
+          "input": "Adaptive Security Appliance"
+        },
+        "release": {
+          "value": "9.12(4)7",
+          "line": 1,
+          "origin": "software banner",
+          "input": "9.12(4)7"
+        },
+        "platform": {
+          "value": "",
+          "line": null,
+          "origin": "unobserved",
+          "input": null
+        },
+        "model": {
+          "value": "",
+          "line": null,
+          "origin": "unobserved",
+          "input": null
+        }
+      },
+      "reason": "Recognized software banner."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Cisco Adaptive Security Appliance Software Version",
+    "args": [
+      "Cisco Adaptive Security Appliance Software Version 9.12(4)7\nHardware: ASAv, 2048 MB\nModel Id: ASAv30\nDevice Manager Version 8.1(1)"
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "asa",
+        "platform": "asav",
+        "release": "9.12(4)7",
+        "model": "ASAv30"
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 1,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "asa",
+          "line": 1,
+          "origin": "software banner",
+          "input": "Adaptive Security Appliance"
+        },
+        "release": {
+          "value": "9.12(4)7",
+          "line": 1,
+          "origin": "software banner",
+          "input": "9.12(4)7"
+        },
+        "platform": {
+          "value": "asav",
+          "line": 2,
+          "origin": "Hardware",
+          "input": "ASAv"
+        },
+        "model": {
+          "value": "ASAv30",
+          "line": 3,
+          "origin": "Model Id",
+          "input": "ASAv30"
+        }
+      },
+      "reason": "Recognized software banner."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Cisco IOS Software, Linux Software (I86BI_LINUX-AD",
+    "args": [
+      "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M\nCisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.2(1)T"
+    ],
+    "expected": {
+      "status": "conflicting_evidence",
+      "identity": null,
+      "fields": {},
+      "reason": "Line 2 conflicts with the earlier release."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Cisco IOS XE Software, Version 17.9.1",
+    "args": [
+      "Cisco IOS XE Software, Version 17.9.1"
+    ],
+    "expected": {
+      "status": "unsupported_family",
+      "identity": null,
+      "fields": {},
+      "reason": "Line 1 names an unsupported OS."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "NXOS: version 9.3(7)",
+    "args": [
+      "NXOS: version 9.3(7)"
+    ],
+    "expected": {
+      "status": "unsupported_family",
+      "identity": null,
+      "fields": {},
+      "reason": "Line 1 names an unsupported OS."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Cisco Secure Firewall Threat Defense Version 7.0",
+    "args": [
+      "Cisco Secure Firewall Threat Defense Version 7.0"
+    ],
+    "expected": {
+      "status": "unsupported_family",
+      "identity": null,
+      "fields": {},
+      "reason": "Line 1 names an unsupported OS."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "FTD version 7.2",
+    "args": [
+      "FTD version 7.2"
+    ],
+    "expected": {
+      "status": "unsupported_family",
+      "identity": null,
+      "fields": {},
+      "reason": "Line 1 names an unsupported OS."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "IOS XR Software",
+    "args": [
+      "IOS XR Software"
+    ],
+    "expected": {
+      "status": "unsupported_family",
+      "identity": null,
+      "fields": {},
+      "reason": "Line 1 names an unsupported OS."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Hardware: ASAv\nModel Id: ASAv10",
+    "args": [
+      "Hardware: ASAv\nModel Id: ASAv10"
+    ],
+    "expected": {
+      "status": "unrecognized",
+      "identity": null,
+      "fields": {},
+      "reason": "No supported software banner supplied a release."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "cisco ios software, linux software (i86bi_linux-ad",
+    "args": [
+      "cisco ios software, linux software (i86bi_linux-adventerprisek9-m), version 15.4(3)m"
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "ios",
+        "platform": "i86bi_linux",
+        "release": "15.4(3)m",
+        "model": ""
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 1,
+          "origin": "software banner",
+          "input": "cisco"
+        },
+        "os": {
+          "value": "ios",
+          "line": 1,
+          "origin": "software banner",
+          "input": "ios"
+        },
+        "platform": {
+          "value": "i86bi_linux",
+          "line": 1,
+          "origin": "software banner",
+          "input": "i86bi_linux"
+        },
+        "release": {
+          "value": "15.4(3)m",
+          "line": 1,
+          "origin": "software banner",
+          "input": "15.4(3)m"
+        },
+        "model": {
+          "value": "",
+          "line": null,
+          "origin": "unobserved",
+          "input": null
+        }
+      },
+      "reason": "Recognized software banner."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "\n\nCisco Adaptive Security Appliance Software Versi",
+    "args": [
+      "\n\nCisco Adaptive Security Appliance Software Version 9.12(4)7\nHardware: ASAv, 2048 MB\nModel Id: ASAv30\r\n"
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "asa",
+        "platform": "asav",
+        "release": "9.12(4)7",
+        "model": "ASAv30"
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 3,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "asa",
+          "line": 3,
+          "origin": "software banner",
+          "input": "Adaptive Security Appliance"
+        },
+        "release": {
+          "value": "9.12(4)7",
+          "line": 3,
+          "origin": "software banner",
+          "input": "9.12(4)7"
+        },
+        "platform": {
+          "value": "asav",
+          "line": 4,
+          "origin": "Hardware",
+          "input": "ASAv"
+        },
+        "model": {
+          "value": "ASAv30",
+          "line": 5,
+          "origin": "Model Id",
+          "input": "ASAv30"
+        }
+      },
+      "reason": "Recognized software banner."
+    }
+  },
+  {
+    "kind": "text",
+    "name": "Cisco IOS Software, C800 Software (C800-UNIVERSALK",
+    "args": [
+      "Cisco IOS Software, C800 Software (C800-UNIVERSALK9-M), Version 15.9(3)M6"
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "ios",
+        "platform": "c800",
+        "release": "15.9(3)M6",
+        "model": ""
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 1,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "ios",
+          "line": 1,
+          "origin": "software banner",
+          "input": "IOS"
+        },
+        "platform": {
+          "value": "c800",
+          "line": 1,
+          "origin": "software banner",
+          "input": "C800"
+        },
+        "release": {
+          "value": "15.9(3)M6",
+          "line": 1,
+          "origin": "software banner",
+          "input": "15.9(3)M6"
+        },
+        "model": {
+          "value": "",
+          "line": null,
+          "origin": "unobserved",
+          "input": null
+        }
+      },
+      "reason": "Recognized software banner."
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'logged_in': False}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": false,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "status": "not_logged_in",
+      "identity": null,
+      "fields": {},
+      "reason": "The job recorded no successful login.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": false
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'logged_in': None}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": null,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "A boolean logged_in value is required.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": null
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'logged_in': 'true'}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": "true",
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "A boolean logged_in value is required.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": "true"
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'job_status': 'error'}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "error",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "status": "job_not_ok",
+      "identity": null,
+      "fields": {},
+      "reason": "The saved job status does not establish a completed discovery.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "error",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'job_status': ''}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "A recorded job status is required.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'job_status': 2}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": 2,
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "A recorded job status is required.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": 2,
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'command': None}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": null,
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "status": "missing_command",
+      "identity": null,
+      "fields": {},
+      "reason": "No recorded command was supplied.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'command': 'show clock'}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show clock",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "status": "unsupported_command",
+      "identity": null,
+      "fields": {},
+      "reason": "Only the show version command is supported.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": "show clock",
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'command': 'demo# ShOw  VeRsIoN'}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "demo# ShOw  VeRsIoN",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "ios",
+        "platform": "i86bi_linux",
+        "release": "15.4(3)M",
+        "model": ""
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 3,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "ios",
+          "line": 3,
+          "origin": "software banner",
+          "input": "IOS"
+        },
+        "platform": {
+          "value": "i86bi_linux",
+          "line": 3,
+          "origin": "software banner",
+          "input": "I86BI_LINUX"
+        },
+        "release": {
+          "value": "15.4(3)M",
+          "line": 3,
+          "origin": "software banner",
+          "input": "15.4(3)M"
+        },
+        "model": {
+          "value": "",
+          "line": null,
+          "origin": "unobserved",
+          "input": null
+        }
+      },
+      "reason": "Recognized software banner.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": "demo#",
+        "value": "show version",
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'prompt': 'other#', 'command': 'demo# show version'}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "demo# show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ],
+        "prompt": "other#"
+      }
+    ],
+    "expected": {
+      "status": "conflicting_evidence",
+      "identity": null,
+      "fields": {},
+      "reason": "Declared command or prompt and recorded echo disagree.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": "other#",
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'provenance': None}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ],
+        "provenance": null
+      }
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "provenance and its session must be JSON objects.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'provenance': {'session': []}}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ],
+        "provenance": {
+          "session": []
+        }
+      }
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "provenance and its session must be JSON objects.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'reply_lines': None}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": null
+      }
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "reply_lines must be an array.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": "show version",
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'reply_lines': [{}]}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {}
+        ]
+      }
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "Reply lines require increasing positive integers and string text.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": "show version",
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'reply_lines': [{'line': True, 'text': 'Cisco IOS Software, Linux Software (I86",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": true,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "Reply lines require increasing positive integers and string text.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": "show version",
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'reply_lines': [{'line': 1, 'text': 'Cisco IOS Software, Linux Software (I86BI_",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 1,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M\n"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "Each reply row must carry a single line.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": "show version",
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'reply_lines': [{'line': 3, 'text': 'Cisco IOS Software, Linux Software (I86BI_",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          },
+          {
+            "line": 2,
+            "text": "x"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "Reply lines require increasing positive integers and string text.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": "show version",
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'expected': {'vendor': 'wrong'}}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ],
+        "expected": {
+          "vendor": "wrong"
+        }
+      }
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "ios",
+        "platform": "i86bi_linux",
+        "release": "15.4(3)M",
+        "model": ""
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 3,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "ios",
+          "line": 3,
+          "origin": "software banner",
+          "input": "IOS"
+        },
+        "platform": {
+          "value": "i86bi_linux",
+          "line": 3,
+          "origin": "software banner",
+          "input": "I86BI_LINUX"
+        },
+        "release": {
+          "value": "15.4(3)M",
+          "line": 3,
+          "origin": "software banner",
+          "input": "15.4(3)M"
+        },
+        "model": {
+          "value": "",
+          "line": null,
+          "origin": "unobserved",
+          "input": null
+        }
+      },
+      "reason": "Recognized software banner.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": "show version",
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'reply_lines': [{'line': 1, 'text': 'demo# show version'}, {'line': 2, 'text': ",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 1,
+            "text": "demo# show version"
+          },
+          {
+            "line": 2,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          },
+          {
+            "line": 3,
+            "text": "demo# next"
+          },
+          {
+            "line": 4,
+            "text": "Cisco Adaptive Security Appliance Software Version 9.12(4)7\nHardware: ASAv, 2048 MB\nModel Id: ASAv30"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "ios",
+        "platform": "i86bi_linux",
+        "release": "15.4(3)M",
+        "model": ""
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 2,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "ios",
+          "line": 2,
+          "origin": "software banner",
+          "input": "IOS"
+        },
+        "platform": {
+          "value": "i86bi_linux",
+          "line": 2,
+          "origin": "software banner",
+          "input": "I86BI_LINUX"
+        },
+        "release": {
+          "value": "15.4(3)M",
+          "line": 2,
+          "origin": "software banner",
+          "input": "15.4(3)M"
+        },
+        "model": {
+          "value": "",
+          "line": null,
+          "origin": "unobserved",
+          "input": null
+        }
+      },
+      "reason": "Recognized software banner.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": "show version",
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'provenance': {'session': {'command_line': -1}}}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ],
+        "provenance": {
+          "session": {
+            "command_line": -1
+          }
+        }
+      }
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "Command line numbers must be positive integers.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": -1
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'provenance': {'session': {'command_line': True}}}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ],
+        "provenance": {
+          "session": {
+            "command_line": true
+          }
+        }
+      }
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "Command line numbers must be positive integers.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": true
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "{'provenance': {'session': {'command_line': 3, 'command_line_text': 'demo# show ",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ],
+        "provenance": {
+          "session": {
+            "command_line": 3,
+            "command_line_text": "demo# show version"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "status": "conflicting_evidence",
+      "identity": null,
+      "fields": {},
+      "reason": "The command row disagrees with the supplied command.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": "demo#",
+        "value": "show version",
+        "line": 3
+      }
+    }
+  },
+  {
+    "kind": "job",
+    "name": "non-object None",
+    "args": [
+      null
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "The job must be a JSON object."
+    }
+  },
+  {
+    "kind": "job",
+    "name": "non-object []",
+    "args": [
+      []
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "The job must be a JSON object."
+    }
+  },
+  {
+    "kind": "job",
+    "name": "non-object 3",
+    "args": [
+      3
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "The job must be a JSON object."
+    }
+  },
+  {
+    "kind": "job",
+    "name": "non-object job",
+    "args": [
+      "job"
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "The job must be a JSON object."
+    }
+  },
+  {
+    "kind": "transcript",
+    "name": "terminal {}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      },
+      "demo# show version\nCisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M\ndemo# next\nCisco Adaptive Security Appliance Software Version 9.12(4)7\nHardware: ASAv, 2048 MB\nModel Id: ASAv30"
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "ios",
+        "platform": "i86bi_linux",
+        "release": "15.4(3)M",
+        "model": ""
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 2,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "ios",
+          "line": 2,
+          "origin": "software banner",
+          "input": "IOS"
+        },
+        "platform": {
+          "value": "i86bi_linux",
+          "line": 2,
+          "origin": "software banner",
+          "input": "I86BI_LINUX"
+        },
+        "release": {
+          "value": "15.4(3)M",
+          "line": 2,
+          "origin": "software banner",
+          "input": "15.4(3)M"
+        },
+        "model": {
+          "value": "",
+          "line": null,
+          "origin": "unobserved",
+          "input": null
+        }
+      },
+      "reason": "Recognized software banner.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": "demo#",
+        "value": "show version",
+        "line": 1
+      }
+    }
+  },
+  {
+    "kind": "transcript",
+    "name": "terminal {}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      },
+      "Trying SSH connect to 192.0.2.1:22\ndemo#\u0007show version\nCisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "ios",
+        "platform": "i86bi_linux",
+        "release": "15.4(3)M",
+        "model": ""
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 3,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "ios",
+          "line": 3,
+          "origin": "software banner",
+          "input": "IOS"
+        },
+        "platform": {
+          "value": "i86bi_linux",
+          "line": 3,
+          "origin": "software banner",
+          "input": "I86BI_LINUX"
+        },
+        "release": {
+          "value": "15.4(3)M",
+          "line": 3,
+          "origin": "software banner",
+          "input": "15.4(3)M"
+        },
+        "model": {
+          "value": "",
+          "line": null,
+          "origin": "unobserved",
+          "input": null
+        }
+      },
+      "reason": "Recognized software banner.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": "demo#",
+        "value": "show version",
+        "line": 2
+      }
+    }
+  },
+  {
+    "kind": "transcript",
+    "name": "terminal {}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      },
+      "Trying SSH connect to 192.0.2.2:22\ndemo# show version\nCisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+    ],
+    "expected": {
+      "status": "conflicting_evidence",
+      "identity": null,
+      "fields": {},
+      "reason": "The connection target on line 1 differs from the job.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "transcript",
+    "name": "terminal {'prompt': 'other#'}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ],
+        "prompt": "other#"
+      },
+      "demo# show version\nCisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+    ],
+    "expected": {
+      "status": "conflicting_evidence",
+      "identity": null,
+      "fields": {},
+      "reason": "The show version prompt differs from the supplied job prompt.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "transcript",
+    "name": "terminal {}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      },
+      "show version\nCisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+    ],
+    "expected": {
+      "status": "missing_command",
+      "identity": null,
+      "fields": {},
+      "reason": "No prompted show version command was found in the recording.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "transcript",
+    "name": "terminal {}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      },
+      "demo# show version\ndemo# next"
+    ],
+    "expected": {
+      "status": "missing_reply",
+      "identity": null,
+      "fields": {},
+      "reason": "No reply text was supplied.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": "demo#",
+        "value": "show version",
+        "line": 1
+      }
+    }
+  },
+  {
+    "kind": "transcript",
+    "name": "terminal {}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      },
+      [
+        "demo# show version",
+        "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M",
+        7
+      ]
+    ],
+    "expected": {
+      "status": "unsupported_format",
+      "identity": null,
+      "fields": {},
+      "reason": "Each terminal line must be decoded UTF-8 text.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": "demo#",
+        "value": "show version",
+        "line": 1
+      }
+    }
+  },
+  {
+    "kind": "transcript",
+    "name": "terminal {}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      },
+      []
+    ],
+    "expected": {
+      "status": "missing_command",
+      "identity": null,
+      "fields": {},
+      "reason": "No prompted show version command was found in the recording.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "transcript",
+    "name": "terminal {}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      },
+      {
+        "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+      }
+    ],
+    "expected": {
+      "status": "unsupported_format",
+      "identity": null,
+      "fields": {},
+      "reason": "Supply decoded terminal text or an iterable of text lines.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "transcript",
+    "name": "terminal {}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      },
+      "demo# show version\n\u0000Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+    ],
+    "expected": {
+      "status": "unsupported_format",
+      "identity": null,
+      "fields": {},
+      "reason": "The recording must contain one terminal line per row.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": "demo#",
+        "value": "show version",
+        "line": 1
+      }
+    }
+  },
+  {
+    "kind": "transcript",
+    "name": "terminal {'logged_in': False}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": false,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      },
+      null
+    ],
+    "expected": {
+      "status": "not_logged_in",
+      "identity": null,
+      "fields": {},
+      "reason": "The job recorded no successful login.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": false
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "transcript",
+    "name": "terminal {'job_status': 'error'}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "error",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      },
+      null
+    ],
+    "expected": {
+      "status": "job_not_ok",
+      "identity": null,
+      "fields": {},
+      "reason": "The saved job status does not establish a completed discovery.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "error",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "transcript",
+    "name": "terminal {'prompt': 3}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ],
+        "prompt": 3
+      },
+      ""
+    ],
+    "expected": {
+      "status": "invalid_input",
+      "identity": null,
+      "fields": {},
+      "reason": "Target and prompt must be strings when supplied.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": null,
+        "value": null,
+        "line": null
+      }
+    }
+  },
+  {
+    "kind": "transcript",
+    "name": "terminal {'target': '2001:DB8::1'}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "2001:DB8::1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      },
+      "Trying SSH connect to [2001:db8:0:0:0:0:0:1]:22\ndemo# show version\nCisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "ios",
+        "platform": "i86bi_linux",
+        "release": "15.4(3)M",
+        "model": ""
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 3,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "ios",
+          "line": 3,
+          "origin": "software banner",
+          "input": "IOS"
+        },
+        "platform": {
+          "value": "i86bi_linux",
+          "line": 3,
+          "origin": "software banner",
+          "input": "I86BI_LINUX"
+        },
+        "release": {
+          "value": "15.4(3)M",
+          "line": 3,
+          "origin": "software banner",
+          "input": "15.4(3)M"
+        },
+        "model": {
+          "value": "",
+          "line": null,
+          "origin": "unobserved",
+          "input": null
+        }
+      },
+      "reason": "Recognized software banner.",
+      "job": {
+        "id": "demo-edge",
+        "target": "2001:DB8::1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": "demo#",
+        "value": "show version",
+        "line": 2
+      }
+    }
+  },
+  {
+    "kind": "transcript",
+    "name": "terminal {}",
+    "args": [
+      {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "command": "show version",
+        "job_status": "ok",
+        "logged_in": true,
+        "reply_lines": [
+          {
+            "line": 3,
+            "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+          }
+        ]
+      },
+      "demo# show version\nCisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M\nTrying SSH connect to 192.0.2.2:22\nCisco Adaptive Security Appliance Software Version 9.12(4)7\nHardware: ASAv, 2048 MB\nModel Id: ASAv30"
+    ],
+    "expected": {
+      "status": "identified",
+      "identity": {
+        "vendor": "cisco",
+        "os": "ios",
+        "platform": "i86bi_linux",
+        "release": "15.4(3)M",
+        "model": ""
+      },
+      "fields": {
+        "vendor": {
+          "value": "cisco",
+          "line": 2,
+          "origin": "software banner",
+          "input": "Cisco"
+        },
+        "os": {
+          "value": "ios",
+          "line": 2,
+          "origin": "software banner",
+          "input": "IOS"
+        },
+        "platform": {
+          "value": "i86bi_linux",
+          "line": 2,
+          "origin": "software banner",
+          "input": "I86BI_LINUX"
+        },
+        "release": {
+          "value": "15.4(3)M",
+          "line": 2,
+          "origin": "software banner",
+          "input": "15.4(3)M"
+        },
+        "model": {
+          "value": "",
+          "line": null,
+          "origin": "unobserved",
+          "input": null
+        }
+      },
+      "reason": "Recognized software banner.",
+      "job": {
+        "id": "demo-edge",
+        "target": "192.0.2.1",
+        "origin": "seed",
+        "job_status": "ok",
+        "logged_in": true
+      },
+      "command": {
+        "prompt": "demo#",
+        "value": "show version",
+        "line": 1
+      }
+    }
+  },
+  {
+    "kind": "snapshot",
+    "name": "branch office",
+    "args": [
+      {
+        "snapshot_id": "synthetic-branch-office",
+        "name": "Branch office example",
+        "scope": "Synthetic replay. A seed and an earlier inventory admit the same router. Two neighbor advertisements identify targets, of which one has a saved session.",
+        "seeds": [
+          {
+            "address": "192.0.2.1",
+            "reference": "jobs/branch-edge.json#/provenance/seed_configuration"
+          }
+        ],
+        "previous_inventory": [
+          {
+            "address": "192.0.2.1",
+            "reference": "previous-inventory.json#/devices/0"
+          },
+          {
+            "address": "192.0.2.3",
+            "reference": "previous-inventory.json#/devices/1"
+          }
+        ],
+        "neighbor_advertisements": [
+          {
+            "observer": "192.0.2.1",
+            "observer_name": "branch-edge",
+            "address": "192.0.2.2",
+            "protocol": "cdp",
+            "line": 22,
+            "text": "IP address: 192.0.2.2",
+            "reference": "jobs/branch-edge.json#/provenance/neighbor_observations/0"
+          },
+          {
+            "observer": "192.0.2.1",
+            "observer_name": "branch-edge",
+            "address": "192.0.2.4",
+            "protocol": "lldp",
+            "line": 37,
+            "text": "Management Address: 192.0.2.4",
+            "reference": "jobs/branch-edge.json#/provenance/neighbor_observations/1"
+          }
+        ],
+        "job_files": {
+          "192.0.2.1": "jobs/branch-edge.json",
+          "192.0.2.2": "jobs/branch-firewall.json",
+          "192.0.2.3": "jobs/branch-archive.json"
+        }
+      },
+      {
+        "192.0.2.1": {
+          "id": "branch-edge",
+          "target": "192.0.2.1",
+          "origin": "seed",
+          "job_status": "ok",
+          "logged_in": true,
+          "prompt": "branch-edge#",
+          "command": "show version",
+          "reply_lines": [
+            {
+              "line": 5,
+              "text": "Cisco IOS Software, Branch Router Software (LAB_ROUTER-EXAMPLE-M), Version 15.4(3)M, TRAINING BUILD"
+            }
+          ],
+          "provenance": {
+            "scope": "Synthetic example. Hosts, observations and line numbers are invented.",
+            "seed_configuration": {
+              "configured_target": "192.0.2.1"
+            },
+            "session": {
+              "command_line": 4,
+              "command_line_text": "branch-edge# show version"
+            },
+            "neighbor_observations": [
+              {
+                "line": 22,
+                "text": "IP address: 192.0.2.2",
+                "protocol": "cdp"
+              },
+              {
+                "line": 37,
+                "text": "Management Address: 192.0.2.4",
+                "protocol": "lldp"
+              }
+            ]
+          }
+        },
+        "192.0.2.2": {
+          "id": "branch-firewall",
+          "target": "192.0.2.2",
+          "origin": "xdp",
+          "job_status": "ok",
+          "logged_in": true,
+          "prompt": "branch-firewall>",
+          "command": "show version",
+          "reply_lines": [
+            {
+              "line": 13,
+              "text": "Device Manager Version 7.15(1)"
+            },
+            {
+              "line": 14,
+              "text": "Cisco Adaptive Security Appliance Software Version 9.12(4)7"
+            },
+            {
+              "line": 16,
+              "text": "Hardware: ASAv, 4096 MB RAM"
+            },
+            {
+              "line": 18,
+              "text": "Model Id: ASAv30"
+            }
+          ],
+          "provenance": {
+            "scope": "Synthetic example. Hosts, observations and line numbers are invented.",
+            "session": {
+              "command_line": 12,
+              "command_line_text": "branch-firewall> show version"
+            }
+          }
+        },
+        "192.0.2.3": {
+          "id": "branch-archive",
+          "target": "192.0.2.3",
+          "origin": "previouslyDiscovered",
+          "job_status": "error",
+          "logged_in": false,
+          "reply_lines": [],
+          "provenance": {
+            "scope": "Synthetic example. Hosts, observations and line numbers are invented.",
+            "session": {
+              "transport_lines": [
+                {
+                  "line": 1,
+                  "text": "Connection timed out."
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "snapshot_id": "synthetic-branch-office",
+      "policy": "Teaching reconstruction: process seeds then prior-inventory addresses in FIFO order. Expand the saved advertisements of each completed, logged-in observer. Process each address once and retain its admission evidence. The source material does not establish the historical queue order or enqueueing observer.",
+      "candidates": [
+        {
+          "address": "192.0.2.1",
+          "admission_sources": [
+            "seed",
+            "previous_inventory"
+          ],
+          "admissions": [
+            {
+              "address": "192.0.2.1",
+              "reference": "jobs/branch-edge.json#/provenance/seed_configuration",
+              "source": "seed"
+            },
+            {
+              "address": "192.0.2.1",
+              "reference": "previous-inventory.json#/devices/0",
+              "source": "previous_inventory"
+            }
+          ],
+          "job_reference": "jobs/branch-edge.json",
+          "status": "identified",
+          "identity": {
+            "vendor": "cisco",
+            "os": "ios",
+            "platform": "lab_router",
+            "release": "15.4(3)M",
+            "model": ""
+          },
+          "recorded_origin": "seed",
+          "job_id": "branch-edge"
+        },
+        {
+          "address": "192.0.2.3",
+          "admission_sources": [
+            "previous_inventory"
+          ],
+          "admissions": [
+            {
+              "address": "192.0.2.3",
+              "reference": "previous-inventory.json#/devices/1",
+              "source": "previous_inventory"
+            }
+          ],
+          "job_reference": "jobs/branch-archive.json",
+          "status": "not_logged_in",
+          "identity": null,
+          "recorded_origin": "previouslyDiscovered",
+          "job_id": "branch-archive"
+        },
+        {
+          "address": "192.0.2.2",
+          "admission_sources": [
+            "neighbor"
+          ],
+          "admissions": [
+            {
+              "observer": "192.0.2.1",
+              "observer_name": "branch-edge",
+              "address": "192.0.2.2",
+              "protocol": "cdp",
+              "line": 22,
+              "text": "IP address: 192.0.2.2",
+              "reference": "jobs/branch-edge.json#/provenance/neighbor_observations/0",
+              "source": "neighbor"
+            }
+          ],
+          "job_reference": "jobs/branch-firewall.json",
+          "status": "identified",
+          "identity": {
+            "vendor": "cisco",
+            "os": "asa",
+            "platform": "asav",
+            "release": "9.12(4)7",
+            "model": "ASAv30"
+          },
+          "recorded_origin": "xdp",
+          "job_id": "branch-firewall"
+        },
+        {
+          "address": "192.0.2.4",
+          "admission_sources": [
+            "neighbor"
+          ],
+          "admissions": [
+            {
+              "observer": "192.0.2.1",
+              "observer_name": "branch-edge",
+              "address": "192.0.2.4",
+              "protocol": "lldp",
+              "line": 37,
+              "text": "Management Address: 192.0.2.4",
+              "reference": "jobs/branch-edge.json#/provenance/neighbor_observations/1",
+              "source": "neighbor"
+            }
+          ],
+          "job_reference": null,
+          "status": "unobserved",
+          "identity": null,
+          "recorded_origin": null,
+          "job_id": null
+        }
+      ],
+      "skipped": []
+    }
+  },
+  {
+    "kind": "snapshot",
+    "name": "duplicates, cycle and invalid admissions",
+    "args": [
+      {
+        "snapshot_id": "synthetic-branch-office",
+        "name": "Branch office example",
+        "scope": "Synthetic replay. A seed and an earlier inventory admit the same router. Two neighbor advertisements identify targets, of which one has a saved session.",
+        "seeds": [
+          {
+            "address": "192.0.2.1",
+            "reference": "jobs/branch-edge.json#/provenance/seed_configuration"
+          },
+          {
+            "address": "192.0.2.1",
+            "reference": "jobs/branch-edge.json#/provenance/seed_configuration"
+          }
+        ],
+        "previous_inventory": [
+          {
+            "address": "192.0.2.1",
+            "reference": "previous-inventory.json#/devices/0"
+          },
+          {
+            "address": "192.0.2.3",
+            "reference": "previous-inventory.json#/devices/1"
+          }
+        ],
+        "neighbor_advertisements": [
+          {
+            "observer": "192.0.2.1",
+            "observer_name": "branch-edge",
+            "address": "192.0.2.2",
+            "protocol": "cdp",
+            "line": 22,
+            "text": "IP address: 192.0.2.2",
+            "reference": "jobs/branch-edge.json#/provenance/neighbor_observations/0"
+          },
+          {
+            "observer": "192.0.2.1",
+            "observer_name": "branch-edge",
+            "address": "192.0.2.4",
+            "protocol": "lldp",
+            "line": 37,
+            "text": "Management Address: 192.0.2.4",
+            "reference": "jobs/branch-edge.json#/provenance/neighbor_observations/1"
+          },
+          {
+            "observer": "192.0.2.2",
+            "address": "192.0.2.1",
+            "protocol": "cdp"
+          },
+          {
+            "observer": "192.0.2.1",
+            "address": "",
+            "protocol": "lldp"
+          },
+          {
+            "observer": "",
+            "address": "192.0.2.5",
+            "protocol": "lldp"
+          }
+        ],
+        "job_files": {
+          "192.0.2.1": "jobs/branch-edge.json",
+          "192.0.2.2": "jobs/branch-firewall.json",
+          "192.0.2.3": "jobs/branch-archive.json"
+        }
+      },
+      {
+        "192.0.2.1": {
+          "id": "branch-edge",
+          "target": "192.0.2.1",
+          "origin": "seed",
+          "job_status": "ok",
+          "logged_in": true,
+          "prompt": "branch-edge#",
+          "command": "show version",
+          "reply_lines": [
+            {
+              "line": 5,
+              "text": "Cisco IOS Software, Branch Router Software (LAB_ROUTER-EXAMPLE-M), Version 15.4(3)M, TRAINING BUILD"
+            }
+          ],
+          "provenance": {
+            "scope": "Synthetic example. Hosts, observations and line numbers are invented.",
+            "seed_configuration": {
+              "configured_target": "192.0.2.1"
+            },
+            "session": {
+              "command_line": 4,
+              "command_line_text": "branch-edge# show version"
+            },
+            "neighbor_observations": [
+              {
+                "line": 22,
+                "text": "IP address: 192.0.2.2",
+                "protocol": "cdp"
+              },
+              {
+                "line": 37,
+                "text": "Management Address: 192.0.2.4",
+                "protocol": "lldp"
+              }
+            ]
+          }
+        },
+        "192.0.2.2": {
+          "id": "branch-firewall",
+          "target": "192.0.2.2",
+          "origin": "xdp",
+          "job_status": "ok",
+          "logged_in": true,
+          "prompt": "branch-firewall>",
+          "command": "show version",
+          "reply_lines": [
+            {
+              "line": 13,
+              "text": "Device Manager Version 7.15(1)"
+            },
+            {
+              "line": 14,
+              "text": "Cisco Adaptive Security Appliance Software Version 9.12(4)7"
+            },
+            {
+              "line": 16,
+              "text": "Hardware: ASAv, 4096 MB RAM"
+            },
+            {
+              "line": 18,
+              "text": "Model Id: ASAv30"
+            }
+          ],
+          "provenance": {
+            "scope": "Synthetic example. Hosts, observations and line numbers are invented.",
+            "session": {
+              "command_line": 12,
+              "command_line_text": "branch-firewall> show version"
+            }
+          }
+        },
+        "192.0.2.3": {
+          "id": "branch-archive",
+          "target": "192.0.2.3",
+          "origin": "previouslyDiscovered",
+          "job_status": "error",
+          "logged_in": false,
+          "reply_lines": [],
+          "provenance": {
+            "scope": "Synthetic example. Hosts, observations and line numbers are invented.",
+            "session": {
+              "transport_lines": [
+                {
+                  "line": 1,
+                  "text": "Connection timed out."
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "snapshot_id": "synthetic-branch-office",
+      "policy": "Teaching reconstruction: process seeds then prior-inventory addresses in FIFO order. Expand the saved advertisements of each completed, logged-in observer. Process each address once and retain its admission evidence. The source material does not establish the historical queue order or enqueueing observer.",
+      "candidates": [
+        {
+          "address": "192.0.2.1",
+          "admission_sources": [
+            "seed",
+            "previous_inventory",
+            "neighbor"
+          ],
+          "admissions": [
+            {
+              "address": "192.0.2.1",
+              "reference": "jobs/branch-edge.json#/provenance/seed_configuration",
+              "source": "seed"
+            },
+            {
+              "address": "192.0.2.1",
+              "reference": "previous-inventory.json#/devices/0",
+              "source": "previous_inventory"
+            },
+            {
+              "observer": "192.0.2.2",
+              "address": "192.0.2.1",
+              "protocol": "cdp",
+              "source": "neighbor"
+            }
+          ],
+          "job_reference": "jobs/branch-edge.json",
+          "status": "identified",
+          "identity": {
+            "vendor": "cisco",
+            "os": "ios",
+            "platform": "lab_router",
+            "release": "15.4(3)M",
+            "model": ""
+          },
+          "recorded_origin": "seed",
+          "job_id": "branch-edge"
+        },
+        {
+          "address": "192.0.2.3",
+          "admission_sources": [
+            "previous_inventory"
+          ],
+          "admissions": [
+            {
+              "address": "192.0.2.3",
+              "reference": "previous-inventory.json#/devices/1",
+              "source": "previous_inventory"
+            }
+          ],
+          "job_reference": "jobs/branch-archive.json",
+          "status": "not_logged_in",
+          "identity": null,
+          "recorded_origin": "previouslyDiscovered",
+          "job_id": "branch-archive"
+        },
+        {
+          "address": "192.0.2.2",
+          "admission_sources": [
+            "neighbor"
+          ],
+          "admissions": [
+            {
+              "observer": "192.0.2.1",
+              "observer_name": "branch-edge",
+              "address": "192.0.2.2",
+              "protocol": "cdp",
+              "line": 22,
+              "text": "IP address: 192.0.2.2",
+              "reference": "jobs/branch-edge.json#/provenance/neighbor_observations/0",
+              "source": "neighbor"
+            }
+          ],
+          "job_reference": "jobs/branch-firewall.json",
+          "status": "identified",
+          "identity": {
+            "vendor": "cisco",
+            "os": "asa",
+            "platform": "asav",
+            "release": "9.12(4)7",
+            "model": "ASAv30"
+          },
+          "recorded_origin": "xdp",
+          "job_id": "branch-firewall"
+        },
+        {
+          "address": "192.0.2.4",
+          "admission_sources": [
+            "neighbor"
+          ],
+          "admissions": [
+            {
+              "observer": "192.0.2.1",
+              "observer_name": "branch-edge",
+              "address": "192.0.2.4",
+              "protocol": "lldp",
+              "line": 37,
+              "text": "Management Address: 192.0.2.4",
+              "reference": "jobs/branch-edge.json#/provenance/neighbor_observations/1",
+              "source": "neighbor"
+            }
+          ],
+          "job_reference": null,
+          "status": "unobserved",
+          "identity": null,
+          "recorded_origin": null,
+          "job_id": null
+        }
+      ],
+      "skipped": [
+        {
+          "admission": {
+            "observer": "",
+            "address": "192.0.2.5",
+            "protocol": "lldp",
+            "source": "neighbor"
+          },
+          "reason": "missing or invalid observer IP"
+        },
+        {
+          "admission": {
+            "observer": "192.0.2.1",
+            "address": "",
+            "protocol": "lldp",
+            "source": "neighbor"
+          },
+          "reason": "missing or invalid candidate IP"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "snapshot",
+    "name": "2001:DB8:0:0:0:0:0:1",
+    "args": [
+      {
+        "seeds": [
+          {
+            "address": "2001:DB8:0:0:0:0:0:1"
+          }
+        ]
+      },
+      {
+        "2001:db8::1": {
+          "id": "demo-edge",
+          "target": "2001:DB8:0:0:0:0:0:1",
+          "origin": "seed",
+          "command": "show version",
+          "job_status": "ok",
+          "logged_in": true,
+          "reply_lines": [
+            {
+              "line": 3,
+              "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "snapshot_id": null,
+      "policy": "Teaching reconstruction: process seeds then prior-inventory addresses in FIFO order. Expand the saved advertisements of each completed, logged-in observer. Process each address once and retain its admission evidence. The source material does not establish the historical queue order or enqueueing observer.",
+      "candidates": [
+        {
+          "address": "2001:db8::1",
+          "admission_sources": [
+            "seed"
+          ],
+          "admissions": [
+            {
+              "address": "2001:DB8:0:0:0:0:0:1",
+              "source": "seed"
+            }
+          ],
+          "job_reference": null,
+          "status": "identified",
+          "identity": {
+            "vendor": "cisco",
+            "os": "ios",
+            "platform": "i86bi_linux",
+            "release": "15.4(3)M",
+            "model": ""
+          },
+          "recorded_origin": "seed",
+          "job_id": "demo-edge"
+        }
+      ],
+      "skipped": []
+    }
+  },
+  {
+    "kind": "snapshot",
+    "name": "::ffff:192.0.2.1",
+    "args": [
+      {
+        "seeds": [
+          {
+            "address": "::ffff:192.0.2.1"
+          }
+        ]
+      },
+      {
+        "::ffff:192.0.2.1": {
+          "id": "demo-edge",
+          "target": "::ffff:192.0.2.1",
+          "origin": "seed",
+          "command": "show version",
+          "job_status": "ok",
+          "logged_in": true,
+          "reply_lines": [
+            {
+              "line": 3,
+              "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "snapshot_id": null,
+      "policy": "Teaching reconstruction: process seeds then prior-inventory addresses in FIFO order. Expand the saved advertisements of each completed, logged-in observer. Process each address once and retain its admission evidence. The source material does not establish the historical queue order or enqueueing observer.",
+      "candidates": [
+        {
+          "address": "::ffff:192.0.2.1",
+          "admission_sources": [
+            "seed"
+          ],
+          "admissions": [
+            {
+              "address": "::ffff:192.0.2.1",
+              "source": "seed"
+            }
+          ],
+          "job_reference": null,
+          "status": "identified",
+          "identity": {
+            "vendor": "cisco",
+            "os": "ios",
+            "platform": "i86bi_linux",
+            "release": "15.4(3)M",
+            "model": ""
+          },
+          "recorded_origin": "seed",
+          "job_id": "demo-edge"
+        }
+      ],
+      "skipped": []
+    }
+  },
+  {
+    "kind": "snapshot",
+    "name": "fe80::1%eth0",
+    "args": [
+      {
+        "seeds": [
+          {
+            "address": "fe80::1%eth0"
+          }
+        ]
+      },
+      {
+        "fe80::1%eth0": {
+          "id": "demo-edge",
+          "target": "fe80::1%eth0",
+          "origin": "seed",
+          "command": "show version",
+          "job_status": "ok",
+          "logged_in": true,
+          "reply_lines": [
+            {
+              "line": 3,
+              "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "snapshot_id": null,
+      "policy": "Teaching reconstruction: process seeds then prior-inventory addresses in FIFO order. Expand the saved advertisements of each completed, logged-in observer. Process each address once and retain its admission evidence. The source material does not establish the historical queue order or enqueueing observer.",
+      "candidates": [
+        {
+          "address": "fe80::1%eth0",
+          "admission_sources": [
+            "seed"
+          ],
+          "admissions": [
+            {
+              "address": "fe80::1%eth0",
+              "source": "seed"
+            }
+          ],
+          "job_reference": null,
+          "status": "identified",
+          "identity": {
+            "vendor": "cisco",
+            "os": "ios",
+            "platform": "i86bi_linux",
+            "release": "15.4(3)M",
+            "model": ""
+          },
+          "recorded_origin": "seed",
+          "job_id": "demo-edge"
+        }
+      ],
+      "skipped": []
+    }
+  },
+  {
+    "kind": "snapshot",
+    "name": "0.0.0.0",
+    "args": [
+      {
+        "seeds": [
+          {
+            "address": "0.0.0.0"
+          }
+        ]
+      },
+      {
+        "0.0.0.0": {
+          "id": "demo-edge",
+          "target": "0.0.0.0",
+          "origin": "seed",
+          "command": "show version",
+          "job_status": "ok",
+          "logged_in": true,
+          "reply_lines": [
+            {
+              "line": 3,
+              "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "snapshot_id": null,
+      "policy": "Teaching reconstruction: process seeds then prior-inventory addresses in FIFO order. Expand the saved advertisements of each completed, logged-in observer. Process each address once and retain its admission evidence. The source material does not establish the historical queue order or enqueueing observer.",
+      "candidates": [
+        {
+          "address": "0.0.0.0",
+          "admission_sources": [
+            "seed"
+          ],
+          "admissions": [
+            {
+              "address": "0.0.0.0",
+              "source": "seed"
+            }
+          ],
+          "job_reference": null,
+          "status": "identified",
+          "identity": {
+            "vendor": "cisco",
+            "os": "ios",
+            "platform": "i86bi_linux",
+            "release": "15.4(3)M",
+            "model": ""
+          },
+          "recorded_origin": "seed",
+          "job_id": "demo-edge"
+        }
+      ],
+      "skipped": []
+    }
+  },
+  {
+    "kind": "snapshot",
+    "name": "192.00.2.1",
+    "args": [
+      {
+        "seeds": [
+          {
+            "address": "192.00.2.1"
+          }
+        ]
+      },
+      {
+        "192.00.2.1": {
+          "id": "demo-edge",
+          "target": "192.00.2.1",
+          "origin": "seed",
+          "command": "show version",
+          "job_status": "ok",
+          "logged_in": true,
+          "reply_lines": [
+            {
+              "line": 3,
+              "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "error": true
+    }
+  },
+  {
+    "kind": "snapshot",
+    "name": "::",
+    "args": [
+      {
+        "seeds": [
+          {
+            "address": "::"
+          }
+        ]
+      },
+      {
+        "::": {
+          "id": "demo-edge",
+          "target": "::",
+          "origin": "seed",
+          "command": "show version",
+          "job_status": "ok",
+          "logged_in": true,
+          "reply_lines": [
+            {
+              "line": 3,
+              "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "snapshot_id": null,
+      "policy": "Teaching reconstruction: process seeds then prior-inventory addresses in FIFO order. Expand the saved advertisements of each completed, logged-in observer. Process each address once and retain its admission evidence. The source material does not establish the historical queue order or enqueueing observer.",
+      "candidates": [
+        {
+          "address": "::",
+          "admission_sources": [
+            "seed"
+          ],
+          "admissions": [
+            {
+              "address": "::",
+              "source": "seed"
+            }
+          ],
+          "job_reference": null,
+          "status": "identified",
+          "identity": {
+            "vendor": "cisco",
+            "os": "ios",
+            "platform": "i86bi_linux",
+            "release": "15.4(3)M",
+            "model": ""
+          },
+          "recorded_origin": "seed",
+          "job_id": "demo-edge"
+        }
+      ],
+      "skipped": []
+    }
+  },
+  {
+    "kind": "snapshot",
+    "name": "::ffff:0:192.0.2.1",
+    "args": [
+      {
+        "seeds": [
+          {
+            "address": "::ffff:0:192.0.2.1"
+          }
+        ]
+      },
+      {
+        "::ffff:0:c000:201": {
+          "id": "demo-edge",
+          "target": "::ffff:0:192.0.2.1",
+          "origin": "seed",
+          "command": "show version",
+          "job_status": "ok",
+          "logged_in": true,
+          "reply_lines": [
+            {
+              "line": 3,
+              "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "snapshot_id": null,
+      "policy": "Teaching reconstruction: process seeds then prior-inventory addresses in FIFO order. Expand the saved advertisements of each completed, logged-in observer. Process each address once and retain its admission evidence. The source material does not establish the historical queue order or enqueueing observer.",
+      "candidates": [
+        {
+          "address": "::ffff:0:c000:201",
+          "admission_sources": [
+            "seed"
+          ],
+          "admissions": [
+            {
+              "address": "::ffff:0:192.0.2.1",
+              "source": "seed"
+            }
+          ],
+          "job_reference": null,
+          "status": "identified",
+          "identity": {
+            "vendor": "cisco",
+            "os": "ios",
+            "platform": "i86bi_linux",
+            "release": "15.4(3)M",
+            "model": ""
+          },
+          "recorded_origin": "seed",
+          "job_id": "demo-edge"
+        }
+      ],
+      "skipped": []
+    }
+  },
+  {
+    "kind": "snapshot",
+    "name": "2001:db8:0:1:0:0:0:2",
+    "args": [
+      {
+        "seeds": [
+          {
+            "address": "2001:db8:0:1:0:0:0:2"
+          }
+        ]
+      },
+      {
+        "2001:db8:0:1::2": {
+          "id": "demo-edge",
+          "target": "2001:db8:0:1:0:0:0:2",
+          "origin": "seed",
+          "command": "show version",
+          "job_status": "ok",
+          "logged_in": true,
+          "reply_lines": [
+            {
+              "line": 3,
+              "text": "Cisco IOS Software, Linux Software (I86BI_LINUX-ADVENTERPRISEK9-M), Version 15.4(3)M"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "snapshot_id": null,
+      "policy": "Teaching reconstruction: process seeds then prior-inventory addresses in FIFO order. Expand the saved advertisements of each completed, logged-in observer. Process each address once and retain its admission evidence. The source material does not establish the historical queue order or enqueueing observer.",
+      "candidates": [
+        {
+          "address": "2001:db8:0:1::2",
+          "admission_sources": [
+            "seed"
+          ],
+          "admissions": [
+            {
+              "address": "2001:db8:0:1:0:0:0:2",
+              "source": "seed"
+            }
+          ],
+          "job_reference": null,
+          "status": "identified",
+          "identity": {
+            "vendor": "cisco",
+            "os": "ios",
+            "platform": "i86bi_linux",
+            "release": "15.4(3)M",
+            "model": ""
+          },
+          "recorded_origin": "seed",
+          "job_id": "demo-edge"
+        }
+      ],
+      "skipped": []
+    }
+  }
+]
