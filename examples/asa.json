@@ -1,0 +1,37 @@
+{
+  "id": "synthetic-firewall",
+  "target": "198.51.100.20",
+  "origin": "seed",
+  "job_status": "ok",
+  "logged_in": true,
+  "command": "show version",
+  "prompt": "firewall>",
+  "provenance": {
+    "session": {
+      "command_line": 4,
+      "command_line_text": "firewall>show version"
+    }
+  },
+  "reply_lines": [
+    {
+      "line": 4,
+      "text": "firewall>show version"
+    },
+    {
+      "line": 5,
+      "text": "Cisco Adaptive Security Appliance Software Version 9.16(4)"
+    },
+    {
+      "line": 6,
+      "text": "Hardware: ASAv, 4096 MB RAM, 2 CPUs"
+    },
+    {
+      "line": 7,
+      "text": "Model Id: ASAv20"
+    },
+    {
+      "line": 8,
+      "text": "firewall>"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "synthetic-router",
+  "target": "192.0.2.10",
+  "origin": "seed",
+  "job_status": "ok",
+  "logged_in": true,
+  "command": "show version",
+  "prompt": "edge#",
+  "provenance": {
+    "session": {
+      "command_line": 10,
+      "command_line_text": "edge#show version"
+    }
+  },
+  "reply_lines": [
+    {
+      "line": 10,
+      "text": "edge#show version"
+    },
+    {
+      "line": 11,
+      "text": "Cisco IOS Software, Lab Router Software (LABR-TESTIMAGE-M), Version 15.7(3)M8"
+    },
+    {
+      "line": 12,
+      "text": "edge#"
+    }
+  ]
+}

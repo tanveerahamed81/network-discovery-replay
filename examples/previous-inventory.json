@@ -1,0 +1,13 @@
+{
+  "scope": "Synthetic earlier inventory for the branch office example.",
+  "devices": [
+    {
+      "address": "192.0.2.1",
+      "name": "branch-edge"
+    },
+    {
+      "address": "192.0.2.3",
+      "name": "branch-archive"
+    }
+  ]
+}
