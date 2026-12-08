@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Network Discovery Replay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to application</a>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Network Discovery Replay home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Network Discovery Replay</span></a>
+  <nav aria-label="Related pages"><a id="guide-link">Guided walkthrough</a><a id="source-link">Source</a><button id="theme" class="quiet" aria-label="Switch to light theme">Light theme</button></nav>
+</header>
+<main id="main">
+<section class="intro"><div><h1>Follow discovery, one decision at a time.</h1><p>Open a saved session, follow the queue, and trace every identity field back to the device’s reply.</p></div><label class="dataset-label" for="dataset">Example<select id="dataset"></select></label></section>
+<p id="dataset-description" class="dataset-description"></p>
+<div class="tabs" role="tablist" aria-label="Application views">
+<button role="tab" id="tab-explore" aria-controls="view-explore" aria-selected="true" data-view="explore">Explore discovery</button>
+<button role="tab" id="tab-lab" aria-controls="view-lab" aria-selected="false" tabindex="-1" data-view="lab">Try a reply</button>
+<button role="tab" id="tab-tests" aria-controls="view-tests" aria-selected="false" tabindex="-1" data-view="tests">Run tests</button>
+</div>
+<section id="view-explore" role="tabpanel" aria-labelledby="tab-explore">
+<div class="playbar"><div class="play-controls"><button class="primary" id="next">Next step</button><button id="play">Play</button><button class="quiet" id="restart">Restart</button></div><span id="progress">Ready to replay</span><button class="quiet" id="download">Download result</button></div>
+<div class="event-banner" aria-live="polite"><span class="event-icon" aria-hidden="true">●</span><div><strong id="event-title">Start with an address</strong><p id="event-detail">Use Next step to see why a target enters the queue.</p></div></div>
+<div class="workspace">
+<aside class="queue-panel"><section class="panel"><div class="section-heading"><h2>Waiting in the queue</h2><span id="pending-count" class="count">0</span></div><div id="pending-list" class="device-list"></div></section><section class="panel"><div class="section-heading"><h2>Processed</h2><span id="processed-count" class="count">0</span></div><div id="processed-list" class="device-list"></div></section><details class="policy"><summary>How this replay orders devices</summary><p id="policy"></p></details></aside>
+<section class="inspector panel" aria-label="Selected recording">
+<div class="inspector-heading"><div><p class="overline">Selected recording</p><h2 id="device-title"></h2><p id="device-meta" class="muted"></p></div><label for="device">Inspect device<select id="device"></select></label></div>
+<div class="flow" aria-label="Inspect a discovery step">
+<button class="flow-step active" data-stage="queue"><span>Candidate</span><small>Where it came from</small></button><button class="flow-step" data-stage="login"><span>Session</span><small>Connection outcome</small></button><button class="flow-step" data-stage="command"><span>Message</span><small>Command and reply</small></button><button class="flow-step" data-stage="parse"><span>Interpret</span><small>Choose the fields</small></button><button class="flow-step" data-stage="inventory"><span>Inventory</span><small>Inspect the result</small></button><button class="flow-step" data-stage="neighbor"><span>Neighbors</span><small>Continue discovery</small></button>
+</div>
+<div id="stage-content" class="stage-content"></div>
+</section>
+</div>
+<details class="history panel"><summary>Replay events <span id="event-count"></span></summary><ol id="event-list"></ol></details>
+</section>
+<section id="view-lab" role="tabpanel" aria-labelledby="tab-lab" hidden>
+<div class="lab-heading"><div><h2>Change a reply. See what changes.</h2><p>The browser evaluates the text below and shows the evidence for each result.</p></div><label for="lab-device">Start with a device<select id="lab-device"></select></label></div>
+<div class="lab-grid"><section class="panel"><div class="section-heading"><h3>Device’s version reply</h3><button id="restore" class="quiet">Restore recording</button></div><label class="sr-only" for="reply-text">Editable show version reply</label><textarea id="reply-text" spellcheck="false" rows="14"></textarea><div class="lab-options"><label for="variation">Try a change<select id="variation"><option value="original">Original reply</option><option value="model">Remove the model line</option><option value="release">Change the software release</option><option value="conflict">Add a conflicting banner</option><option value="empty">Empty reply</option></select></label><button class="primary" id="run-reply">Run reply</button></div><p class="muted small">Line numbers in this experiment refer to the edited text. The saved session stays available under Explore discovery.</p></section><section class="panel"><div class="section-heading"><h3>Result</h3><span id="edit-state" class="tag">Original reply</span></div><div id="lab-result" aria-live="polite"></div></section></div>
+</section>
+<section id="view-tests" role="tabpanel" aria-labelledby="tab-tests" hidden>
+<div class="lab-heading"><div><h2>Check the behavior in your browser.</h2><p>These tests run the same JavaScript engine used by this application.</p></div><button id="run-tests" class="primary">Run tests</button></div><div id="test-summary" class="test-summary panel" aria-live="polite">Run the checks to compare actual results with expected outcomes.</div><div id="test-results" class="test-results"></div><details class="panel verification"><summary>How the browser engine was checked against Python</summary><p id="test-receipt"></p></details>
+</section>
+<footer><span>Saved discovery sessions · Runs in your browser</span><span id="dataset-kind"></span></footer>
+</main>
+<script src="engine.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
