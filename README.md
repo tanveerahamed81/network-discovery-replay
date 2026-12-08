@@ -1,6 +1,18 @@
-# IP Fabric discovery rebuild
+# Network Discovery Replay
 
 Replay a discovery snapshot from saved JSON files and trace each device identity to its recorded `show version` reply. This independent teaching implementation runs offline with Python’s standard library. The examples contain invented sessions and documentation IP addresses.
+
+## Open the browser application
+
+[Open Network Discovery Replay](https://tanveerahamed81.github.io/network-discovery-replay/).
+
+Use **Explore discovery** to step through the queue, select a device, and click its inventory fields for the exact reply line. **Try a reply** lets you edit captured text and see identification change. **Run tests** executes the browser checks and shows expected and actual results.
+
+The public application uses invented branch-office examples. The [recorded-case application](https://ip-fabric-guided-replay.tanveerahamed81.chatgpt.site/app/) and [guided walkthrough](https://ip-fabric-guided-replay.tanveerahamed81.chatgpt.site/) are available to the owner.
+
+The browser implementation uses the same behavior contract as the Python modules. Its checks compare results across recorded cases and deliberate variations. The repository workflow recomputes the synthetic reference cases with Python and checks the browser engine against them.
+
+You can also open `docs/index.html` directly in a browser. All replay logic runs locally.
 
 ## Replay the example fleet
 
